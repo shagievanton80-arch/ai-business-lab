@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081426"><title>AI Business Lab — Director & TV Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#11233a;--panel2:#172d49;--line:#294565;--txt:#f2f6ff;--muted:#9bb0ca;--blue:#5797ff;--gold:#e7bd72;--green:#68d6a5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,Arial,sans-serif}button,input{font:inherit}button{border:1px solid #456183;background:#1b3555;color:white;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer}button:active{transform:scale(.985)}button.primary{background:linear-gradient(120deg,#3978df,#565bd1);border:0}button.gold{background:linear-gradient(120deg,#9b7036,#d0a45c);border:0;color:#101827}button.danger{background:#522d39;border-color:#824655}button:disabled{opacity:.4;cursor:not-allowed}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#09182a;color:white}
+.app{max-width:980px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.14em}.eyebrow{font-size:11px;letter-spacing:.18em;color:#8fb9f2;font-weight:800}.muted,small{color:var(--muted)}h1{font-size:clamp(28px,5vw,46px);line-height:1.04;margin:22px 0 8px}h2{font-size:22px;margin:0 0 12px}.status{border:1px solid var(--line);background:#10243a;border-radius:12px;padding:11px;margin:14px 0;color:#b9d1ef}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:linear-gradient(145deg,var(--panel),#0d1b2e);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}.metric{font-size:30px;font-weight:900}.metric-label{font-size:10px;letter-spacing:.14em;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.scene-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scene-btn{text-align:left;min-height:70px}.scene-btn.active{outline:2px solid var(--gold);background:#39435a}.scene-btn small{display:block;font-weight:500;margin-top:3px}.stage-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid #3c5979;border-radius:50px;padding:5px 9px;color:#b8d3f4;font-size:11px}.vote-option{display:block;width:100%;text-align:left;margin:8px 0}.vote-option.selected{border-color:var(--gold);background:#463a2a}.bar{height:9px;background:#233b58;border-radius:30px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4b91f7,#b69be9);width:0}.agent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.agent{background:#0b1a2c;border:1px solid #263f5e;border-radius:11px;padding:10px;font-size:12px}.agent b{display:block}.footer{font-size:11px;color:#8199b7;text-align:center;padding:20px}.hidden{display:none!important}
+.tv{min-height:100vh;padding:clamp(22px,4vw,64px);background:radial-gradient(ellipse at 75% 15%,#1b416b 0%,#0b1a2e 42%,#050b14 100%);display:flex;flex-direction:column;justify-content:space-between}.tv-head,.tv-foot{display:flex;align-items:center;justify-content:space-between;gap:20px}.tv-head .brand{font-size:clamp(17px,2vw,27px)}.tv-live{color:#8ce4bb;border:1px solid #347563;border-radius:40px;padding:8px 14px;font-size:clamp(10px,1vw,14px)}.tv-main{padding:3vh 0}.tv-kicker{font-size:clamp(11px,1.15vw,18px);letter-spacing:.22em;color:#8dbbfa;font-weight:800}.tv-title{font-size:clamp(44px,7vw,100px);line-height:1.01;letter-spacing:-.045em;max-width:1200px;margin:20px 0}.tv-sub{font-size:clamp(16px,1.8vw,26px);color:#b4c8e2;max-width:1050px}.tv-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:3vh 0}.tv-metrics .tile{padding:20px;border:1px solid #315477;background:#102640cc;border-radius:18px}.tv-metrics strong{font-size:clamp(32px,4vw,56px);display:block}.tv-metrics span{font-size:clamp(9px,.9vw,13px);letter-spacing:.14em;color:#9eb8d7}.tv-stage{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,3vw,40px);border:1px solid #41648a;border-radius:22px;background:linear-gradient(110deg,#1d4268dd,#10223add)}.tv-stage h2{font-size:clamp(25px,3.8vw,52px);margin:12px 0}.tv-stage p{font-size:clamp(14px,1.4vw,21px);color:#bdd0e7}.tv-progress{width:clamp(90px,9vw,135px);height:clamp(90px,9vw,135px);border:5px solid #6aa9ff;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:clamp(28px,3vw,42px);font-weight:900;flex-shrink:0}.tv-progress small{font-size:.38em}.tv-foot{border-top:1px solid #34516f;padding-top:16px;color:#9eb8d7;font-size:clamp(10px,1vw,14px)}.tv-votes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.tv-vote{padding:13px;border:1px solid #34516f;border-radius:12px;background:#0d2036}.tv-vote b{font-size:clamp(15px,1.5vw,22px)}.tv-vote .bar{margin-top:9px}.tv-agentline{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:18px}.tv-agentline span{padding:10px 5px;text-align:center;border:1px solid #315477;border-radius:9px;color:#b8d2f1;font-size:clamp(9px,.9vw,13px)}.tv-agentline span.on{border-color:#d4ad67;color:#f5d99e;background:#403522}
+@media(min-width:900px){.app{padding:24px}.scene-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.tv-metrics{grid-template-columns:repeat(2,1fr)}.tv-stage{align-items:flex-start}.tv-votes{grid-template-columns:1fr}.tv-agentline{grid-template-columns:repeat(3,1fr)}.scene-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<div id="director" class="app">
+ <div class="top"><div><div class="brand">✦ AI BUSINESS LAB</div><small>DIRECTOR CONSOLE · FAMILY DEMO</small></div><span class="pill">7 УЧАСТНИКОВ + ВЕДУЩИЙ</span></div>
+ <h1>Пульт ведущего</h1><p class="muted">Управляй ходом презентации с телефона. Для ТВ открой отдельную вкладку на этом же устройстве или транслируй экран.</p>
+ <div id="status" class="status" role="status">Локальный демо-режим. Сцены синхронизируются между вкладками одного браузера; для разных устройств нужен общий сервер.</div>
+ <div class="grid">
+  <div class="card"><div class="metric">07</div><div class="metric-label">ГОЛОСУЮЩИХ УЧАСТНИКОВ</div></div>
+  <div class="card"><div class="metric">01</div><div class="metric-label">ВЕДУЩИЙ · ОТДЕЛЬНО</div></div>
+  <div class="card"><div class="metric">12</div><div class="metric-label">РОЛЕЙ ИСПОЛНИТЕЛЕЙ</div></div>
+  <div class="card"><div class="metric">12</div><div class="metric-label">РОЛЕЙ ПРОВЕРЯЮЩИХ</div></div>
+ </div>
+ <section class="card">
+  <div class="stage-row"><h2>1. Управление сценами</h2><span class="pill" id="sceneNumber">СЦЕНА 1 / 6</span></div>
+  <div class="scene-list" id="sceneButtons"></div>
+  <div class="toolbar"><button class="primary" id="prev">← Назад</button><button class="primary" id="next">Следующая сцена →</button><button id="openTv">Открыть ТВ-экран ↗</button></div>
+ </section>
+ <section class="card">
+  <h2>2. Голосование</h2>
+  <p class="muted">Демонстрационные голоса можно изменить. Это локальная симуляция, не реальные ответы семьи.</p>
+  <div id="voteChoices"></div>
+  <div class="toolbar"><button class="gold" id="showResults">Показать результаты на ТВ</button><button id="resetVotes">Сбросить демо-голоса</button></div>
+ </section>
+ <section class="card">
+  <h2>3. Запуск AI-команды</h2>
+  <p class="muted">Кнопка запускает демонстрационную последовательность этапов. Она не вызывает 24 отдельных модели и не списывает API-бюджет.</p>
+  <div class="toolbar"><button class="primary" id="startAgents">▶ Запустить демонстрацию AI-команды</button><button id="pauseAgents">Пауза</button></div>
+  <div class="bar"><i id="agentBar"></i></div><p id="agentStatus" class="muted">Ожидание запуска.</p>
+ </section>
+ <div class="footer">AI BUSINESS LAB · LOCAL DIRECTOR MODE · NO PAID SERVER</div>
+</div>
+
+<div id="tv" class="tv hidden">
+ <div class="tv-head"><div><div class="brand">✦ AI BUSINESS LAB</div><small>FAMILY INNOVATION LAB · PRESENTATION MODE</small></div><span class="tv-live">● LIVE PRESENTATION</span></div>
+ <div class="tv-main">
+  <div class="tv-kicker" id="tvKicker">КУРГАНСКАЯ ОБЛАСТЬ · FAMILY EDITION</div>
+  <div class="tv-title" id="tvTitle">От семейной идеи<br>к готовому бизнесу</div>
+  <div class="tv-sub" id="tvSub">Исследуем рынок · выбираем продукт · создаём бренд · проверяем бизнес-модель</div>
+  <div class="tv-metrics"><div class="tile"><strong>07</strong><span>УЧАСТНИКОВ</span></div><div class="tile"><strong>12</strong><span>ИСПОЛНИТЕЛЕЙ</span></div><div class="tile"><strong>12</strong><span>ПРОВЕРЯЮЩИХ</span></div><div class="tile"><strong>04</strong><span>ФОРМАТА ДОКУМЕНТОВ</span></div></div>
+  <div class="tv-stage"><div><div class="tv-kicker" id="tvStageKicker">ТЕКУЩИЙ ЭТАП</div><h2 id="tvStageTitle">Добро пожаловать в лабораторию</h2><p id="tvStageText">Сегодня семь участников выберут идею, а AI-команда подготовит проект.</p></div><div class="tv-progress" id="tvProgress">01<small>/06</small></div></div>
+  <div id="tvVotes" class="tv-votes hidden"></div>
+  <div id="tvAgents" class="tv-agentline hidden"></div>
+ </div>
+ <div class="tv-foot"><div><b>AI BUSINESS LAB</b><br>Идея становится проектом</div><div id="tvFooterStatus">Ожидание ведущего</div><button id="exitTv">Закрыть ТВ-режим</button></div>
+</div>
+<script>
+(function(){
+"use strict";
+const KEY="aibl-director-state-v1";
+const scenes=[
+ {name:"Заставка",title:"От семейной идеи<br>к готовому бизнесу",sub:"Исследуем рынок · выбираем продукт · создаём бренд · проверяем бизнес-модель",stage:"Добро пожаловать в лабораторию",text:"Сегодня семь участников выберут идею, а AI-команда подготовит проект.",kicker:"КУРГАНСКАЯ ОБЛАСТЬ · FAMILY EDITION"},
+ {name:"Исследование",title:"Находим возможность",sub:"Рынок · потребности · конкуренты · региональные особенности",stage:"Исследование перспективных ниш",text:"Сравниваем потребности покупателей, конкуренцию и доступные ресурсы региона.",kicker:"ЭТАП 01 · DISCOVERY"},
+ {name:"Выбор продукта",title:"Решение принимает семья",sub:"Семь участников · один общий выбор · прозрачный результат",stage:"Голосование за продукт",text:"Каждый участник выбирает вариант. Ведущий открывает и закрывает голосование.",kicker:"ЭТАП 02 · FAMILY VOTE"},
+ {name:"Бренд и дизайн",title:"Создаём лицо продукта",sub:"Название · логотип · палитра · визуальная система",stage:"Выбор бренда и дизайна",text:"Сравниваем концепции названия, логотипа и фирменных цветов.",kicker:"ЭТАП 03 · BRAND STUDIO"},
+ {name:"AI-команда",title:"24 роли работают над проектом",sub:"12 исполнителей · 12 проверяющих · контроль качества",stage:"Производство материалов",text:"Каждая рабочая роль готовит результат, отдельная роль проверки оценивает качество.",kicker:"ЭТАП 04 · AI FACTORY"},
+ {name:"Финал",title:"Идея превращается в план",sub:"Исследование · документы · экономика · маркетинг · презентация",stage:"Результаты лаборатории",text:"Собираем принятые материалы в единый пакет проекта.",kicker:"ЭТАП 05 · FINAL SHOWCASE"}
+];
+const defaults={scene:0,results:false,agents:0,agentRunning:false,votes:[0,0,0],pollOpen:false};
+let state=load(),timer=null;
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return {...defaults}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function broadcast(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(KEY+"-pulse",String(Date.now()))}catch{} render();}
+function setStatus(t){document.getElementById("status").textContent=t}
+function render(){
+ const s=scenes[state.scene]||scenes[0];
+ document.getElementById("sceneNumber").textContent=`СЦЕНА ${state.scene+1} / ${scenes.length}`;
+ document.querySelectorAll(".scene-btn").forEach((b,i)=>b.classList.toggle("active",i===state.scene));
+ document.getElementById("tvKicker").textContent=s.kicker;
+ document.getElementById("tvTitle").innerHTML=s.title;
+ document.getElementById("tvSub").textContent=s.sub;
+ document.getElementById("tvStageTitle").textContent=state.results?"Результаты голосования":s.stage;
+ document.getElementById("tvStageText").textContent=state.results?`Демо-голоса: ${state.votes.reduce((a,b)=>a+b,0)} из 7 участников. Это пример, не реальные голоса.`:s.text;
+ document.getElementById("tvProgress").innerHTML=String(state.scene+1).padStart(2,"0")+"<small>/06</small>";
+ document.getElementById("tvFooterStatus").textContent=state.agentRunning?"AI-команда: демонстрация выполняется":state.results?"Показаны демонстрационные результаты":"Ожидание ведущего";
+ const votes=document.getElementById("tvVotes");votes.classList.toggle("hidden",!state.results);
+ const labels=["Семейный цифровой сервис","Локальный маркетплейс","Сервис для малого бизнеса"],total=state.votes.reduce((a,b)=>a+b,0);
+ votes.innerHTML=labels.map((l,i)=>`<div class="tv-vote"><div class="stage-row"><b>${l}</b><span>${state.votes[i]} голосов</span></div><div class="bar"><i style="width:${total?state.votes[i]/total*100:0}%"></i></div></div>`).join("");
+ const ag=document.getElementById("tvAgents");ag.classList.toggle("hidden",state.agents===0);
+ const roles=["Рынок","Клиенты","Конкуренты","Продукт","UX","Бренд","Архитектура","Финансы","Право","Маркетинг","Продажи","Видео"];
+ ag.innerHTML=roles.map((x,i)=>`<span class="${i<state.agents?'on':''}">${x}</span>`).join("");
+ document.getElementById("agentBar").style.width=(state.agents/12*100)+"%";
+ document.getElementById("agentStatus").textContent=state.agentRunning?`Демонстрация: ${state.agents} из 12 ролей показаны.`:state.agents===12?"Демонстрационная последовательность завершена.":"Ожидание запуска.";
+ document.getElementById("voteChoices").innerHTML=labels.map((l,i)=>`<div class="stage-row"><span>${l}</span><b>${state.votes[i]}</b></div><input aria-label="Количество демонстрационных голосов для ${l}" type="range" min="0" max="7" value="${state.votes[i]}" data-vote="${i}">`).join("");
+ document.querySelectorAll("[data-vote]").forEach(el=>el.addEventListener("input",e=>{let i=Number(e.target.dataset.vote),n=Number(e.target.value);let other=state.votes.reduce((a,b,j)=>a+(j===i?0:b),0);state.votes[i]=Math.min(n,Math.max(0,7-other));state.results=false;broadcast();}));
+}
+function setScene(i){state.scene=Math.max(0,Math.min(scenes.length-1,i));state.results=false;broadcast();setStatus("ТВ-экран переключён: "+scenes[state.scene].name)}
+scenes.forEach((s,i)=>{const b=document.createElement("button");b.className="scene-btn";b.innerHTML=`${String(i+1).padStart(2,"0")} · ${s.name}<small>${s.stage}</small>`;b.onclick=()=>setScene(i);document.getElementById("sceneButtons").appendChild(b)});
+document.getElementById("prev").onclick=()=>setScene(state.scene-1);
+document.getElementById("next").onclick=()=>setScene(state.scene+1);
+document.getElementById("showResults").onclick=()=>{state.results=true;broadcast();setStatus("Демонстрационные результаты выведены на ТВ.")};
+document.getElementById("resetVotes").onclick=()=>{state.votes=[0,0,0];state.results=false;broadcast();setStatus("Демо-голоса сброшены.")};
+document.getElementById("startAgents").onclick=()=>{clearInterval(timer);state.agents=0;state.agentRunning=true;broadcast();timer=setInterval(()=>{state.agents=Math.min(12,state.agents+1);if(state.agents===12){clearInterval(timer);state.agentRunning=false}broadcast()},650);setStatus("Запущена визуальная демонстрация 12 ролей. Реальные AI-вызовы не выполняются.")};
+document.getElementById("pauseAgents").onclick=()=>{clearInterval(timer);state.agentRunning=false;broadcast();setStatus("Демонстрация AI-команды приостановлена.")};
+document.getElementById("openTv").onclick=()=>window.open(location.pathname+"?screen=tv","_blank");
+document.getElementById("exitTv").onclick=()=>{document.getElementById("tv").classList.add("hidden");document.getElementById("director").classList.remove("hidden");history.replaceState(null,"",location.pathname)};
+function showTv(){document.getElementById("director").classList.add("hidden");document.getElementById("tv").classList.remove("hidden");}
+if(new URLSearchParams(location.search).get("screen")==="tv")showTv();
+window.addEventListener("storage",e=>{if(e.key===KEY){state=load();render()}});
+if("BroadcastChannel" in window){const ch=new BroadcastChannel("aibl-director");ch.onmessage=()=>{state=load();render()};const oldBroadcast=broadcast;broadcast=function(){oldBroadcast();ch.postMessage({type:"state-updated"})}}
+render();
+})();
+</script>
+</body></html>
