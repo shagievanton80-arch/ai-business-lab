@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>AI Business Lab — Single Phone Presenter</title>
+<style>
+:root{--bg:#071426;--panel:#10243b;--panel2:#183451;--line:#315273;--text:#f4f7fc;--muted:#a9bdd4;--blue:#6ca9ff;--gold:#e6bd77;--green:#73d7aa}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 70% 0%,#18385d 0%,#09182b 50%,#050d18 100%)}
+button,select{font:inherit}button{border:1px solid #456789;background:#1a3553;color:#fff;border-radius:13px;padding:12px 15px;font-weight:750;cursor:pointer;min-height:46px}button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,#397bdc,#5959c9);border:0}button.gold{background:linear-gradient(120deg,#a77b3c,#e6bd77);color:#182033;border:0}button.ghost{background:#10243b}button:disabled{opacity:.42;cursor:not-allowed}
+.app{max-width:1280px;margin:auto;padding:clamp(12px,2.4vw,28px);padding-bottom:30px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{font-weight:950;letter-spacing:.14em;font-size:clamp(15px,2vw,22px)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:3px}.live{border:1px solid #3b7967;color:#9be7c2;border-radius:50px;padding:7px 11px;font-size:11px;white-space:nowrap}
+.hero{border:1px solid #355779;border-radius:22px;padding:clamp(18px,3vw,34px);background:linear-gradient(115deg,#173b60ed,#0d2038ed);box-shadow:0 18px 50px #0005;position:relative;overflow:hidden}
+.kicker{font-size:clamp(10px,1.1vw,14px);font-weight:850;letter-spacing:.2em;color:#9bc5ff;text-transform:uppercase}
+h1{font-size:clamp(32px,6.1vw,76px);line-height:1.02;letter-spacing:-.04em;margin:15px 0 10px;max-width:1000px} .hero p{font-size:clamp(14px,1.7vw,21px);line-height:1.45;color:#c0d0e3;max-width:900px;margin:0}
+.stage-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}.stage-name{font-size:clamp(17px,2.1vw,27px);font-weight:850}.stage-count{border:1px solid #54779a;border-radius:50px;padding:7px 12px;color:#c7dcf6;font-size:12px;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.metric{border:1px solid var(--line);border-radius:15px;background:#10243be8;padding:12px 14px}.metric strong{display:block;font-size:clamp(22px,3vw,34px)}.metric span{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;margin-top:2px}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:12px;margin-top:12px}.panel{background:#0d1d30ed;border:1px solid var(--line);border-radius:18px;padding:15px}.panel h2{font-size:16px;margin:0 0 12px}.controls{display:flex;flex-wrap:wrap;gap:8px}.controls button{flex:1 1 auto}.scene-dots{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.scene-dot{min-height:38px;padding:8px 11px;font-size:12px}.scene-dot.active{border-color:var(--gold);background:#473b2b;color:#ffe0a6}
+.vote-option{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:8px 0;background:#142b45}.vote-option.selected{border-color:var(--gold);background:#403725}.vote-option .n{display:grid;place-items:center;border:1px solid #52749a;border-radius:9px;width:29px;height:29px;flex:none}.participant-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}.participant-row select{background:#10243b;color:white;border:1px solid var(--line);border-radius:9px;padding:8px}
+.progress{height:9px;border-radius:20px;background:#233b56;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5798ff,#b9a2ff);transition:width .25s}
+.result-row{margin:10px 0}.result-head{display:flex;justify-content:space-between;gap:8px;font-size:13px}.result-bar{height:9px;border-radius:20px;background:#243d59;overflow:hidden;margin-top:6px}.result-bar i{display:block;height:100%;background:linear-gradient(90deg,#4c94f5,#b9a1f2)}
+.agent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.agent{font-size:11px;text-align:center;padding:9px 5px;border:1px solid #2e4967;border-radius:9px;color:#a9bdd4;background:#0a192a}.agent.done{color:#f3d49a;border-color:#a7834e;background:#302a20}
+.notice{color:var(--muted);font-size:11px;line-height:1.45;margin-top:10px}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#173a5d;border:1px solid #5480a9;border-radius:12px;padding:11px 15px;z-index:10;box-shadow:0 8px 30px #0008;font-size:13px;max-width:90vw}
+footer{text-align:center;color:#718aa6;font-size:10px;padding:18px 0 0;letter-spacing:.08em}
+@media(max-width:720px){.main-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.hero{border-radius:17px}.app{padding:10px}.panel{padding:13px}}
+@media (orientation:landscape) and (max-height:600px){.app{max-width:none;padding:8px 14px}.hero{padding:14px 20px}.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0}.hero p{font-size:13px}.metrics{margin:8px 0}.metric{padding:7px 11px}.main-grid{grid-template-columns:1.15fr .85fr;margin-top:8px}.panel{padding:10px}.panel h2{margin-bottom:7px}.stage-meta{margin-top:12px}.controls button{min-height:38px;padding:8px 11px}.notice{margin-top:5px}}
+@media(min-width:1000px){.app{padding:28px}.main-grid{grid-template-columns:1.4fr .6fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">✦ AI BUSINESS LAB</div><div class="subbrand">SINGLE PHONE PRESENTER · FAMILY EDITION</div></div><div class="live">● ПРЕЗЕНТАЦИЯ</div></header>
+<section class="hero">
+ <div class="kicker" id="kicker">КУРГАНСКАЯ ОБЛАСТЬ · FAMILY EDITION</div>
+ <h1 id="title">От семейной идеи<br>к готовому бизнесу</h1>
+ <p id="subtitle">Исследуем рынок · выбираем продукт · создаём бренд · проверяем бизнес-модель</p>
+ <div class="stage-meta"><div class="stage-name" id="stageName">Добро пожаловать в лабораторию</div><div class="stage-count" id="stageCount">СЦЕНА 01 / 06</div></div>
+</section>
+<div class="metrics">
+ <div class="metric"><strong>07</strong><span>УЧАСТНИКОВ</span></div>
+ <div class="metric"><strong>12</strong><span>AI-ИСПОЛНИТЕЛЕЙ</span></div>
+ <div class="metric"><strong>12</strong><span>AI-ПРОВЕРЯЮЩИХ</span></div>
+ <div class="metric"><strong id="voteMetric">00/07</strong><span>ГОЛОСОВ ПОЛУЧЕНО</span></div>
+</div>
+<div class="main-grid">
+ <section class="panel">
+  <h2>Пульт ведущего · сцены</h2>
+  <div class="controls"><button id="prev">← Назад</button><button class="primary" id="next">Следующая сцена →</button><button class="ghost" id="reset">С начала</button></div>
+  <div class="scene-dots" id="sceneDots"></div>
+  <div class="notice">Экран телефона одновременно транслируется на Samsung через Smart View / Передача экрана. Управление и презентация находятся на одном экране.</div>
+ </section>
+ <section class="panel" id="votePanel">
+  <h2>Семейное голосование · 7 участников</h2>
+  <div class="participant-row"><label for="participant">Сейчас голосует</label><select id="participant"><option value="0">Участник 1</option><option value="1">Участник 2</option><option value="2">Участник 3</option><option value="3">Участник 4</option><option value="4">Участник 5</option><option value="5">Участник 6</option><option value="6">Участник 7</option></select></div>
+  <div id="voteChoices"></div>
+  <div class="controls"><button class="gold" id="castVote">Подтвердить голос</button><button id="showResults">Показать итоги</button></div>
+  <div id="results" class="hidden"></div>
+  <div class="notice">Все семь человек голосуют по очереди на одном телефоне. Это локальное семейное голосование; отдельные телефоны не подключаются.</div>
+ </section>
+ <section class="panel">
+  <h2>AI Factory · демонстрация 12 ролей</h2>
+  <div class="controls"><button class="primary" id="startAgents">▶ Запустить AI-команду</button><button id="pauseAgents">Пауза</button></div>
+  <div class="progress"><i id="agentProgress"></i></div>
+  <div class="agent-grid" id="agentGrid"></div>
+  <div class="notice" id="agentNotice">Визуальная демонстрация рабочих ролей. Реальные вызовы моделей не выполняются.</div>
+ </section>
+ <section class="panel">
+  <h2>Режим трансляции</h2>
+  <div class="controls"><button id="fullscreen">⛶ На весь экран</button><button id="landscape">↻ Подсказка: повернуть телефон</button></div>
+  <div class="notice">Для Samsung: открой быстрые настройки Android → Smart View / Передача экрана → выбери телевизор. Трансляция дублирует этот экран целиком, включая пульт.</div>
+  <div class="notice" id="saveNotice">Состояние и голоса сохраняются в браузере на этом телефоне.</div>
+ </section>
+</div>
+<footer>AI BUSINESS LAB · SINGLE DEVICE DEMO · LOCAL DATA ONLY</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const scenes=[
+{k:"КУРГАНСКАЯ ОБЛАСТЬ · FAMILY EDITION",t:"От семейной идеи<br>к готовому бизнесу",s:"Исследуем рынок · выбираем продукт · создаём бренд · проверяем бизнес-модель",n:"Добро пожаловать в лабораторию"},
+{k:"ЭТАП 01 · DISCOVERY",t:"Находим возможность",s:"Рынок · потребности · конкуренты · региональные особенности",n:"Исследование перспективных ниш"},
+{k:"ЭТАП 02 · FAMILY VOTE",t:"Решение принимает семья",s:"Семь участников · семь голосов · один общий выбор",n:"Голосование за продукт"},
+{k:"ЭТАП 03 · BRAND STUDIO",t:"Создаём лицо продукта",s:"Название · логотип · палитра · визуальная система",n:"Выбор бренда и дизайна"},
+{k:"ЭТАП 04 · AI FACTORY",t:"24 роли работают над проектом",s:"12 исполнителей · 12 проверяющих · контроль качества",n:"Производство материалов"},
+{k:"ЭТАП 05 · FINAL SHOWCASE",t:"Идея превращается в план",s:"Исследование · документы · экономика · маркетинг · презентация",n:"Результаты лаборатории"}
+];
+const options=["Семейный цифровой сервис","Локальный маркетплейс","Сервис для малого бизнеса"];
+const roles=["Исследователь рынка","Аналитик клиентов","Аналитик конкурентов","Продуктовый стратег","UX-дизайнер","Бренд-дизайнер","Архитектор","Финансовый аналитик","Юрист","Маркетолог","Специалист продаж","Видеопродюсер"];
+const KEY="aibl-single-phone-v1";
+let state={scene:0,votes:Array(7).fill(null),choice:0,agentStep:0,running:false,results:false};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)state={...state,...saved}}catch{}
+let agentTimer=null;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2200)}
+function render(){
+ const sc=scenes[state.scene];$("kicker").textContent=sc.k;$("title").innerHTML=sc.t;$("subtitle").textContent=sc.s;$("stageName").textContent=sc.n;$("stageCount").textContent=`СЦЕНА ${String(state.scene+1).padStart(2,"0")} / 06`;
+ $("prev").disabled=state.scene===0;$("next").disabled=state.scene===5;
+ $("sceneDots").innerHTML=scenes.map((x,i)=>`<button class="scene-dot ${i===state.scene?"active":""}" data-scene="${i}">${String(i+1).padStart(2,"0")} · ${["Старт","Исследование","Голосование","Бренд","AI Factory","Финал"][i]}</button>`).join("");
+ document.querySelectorAll("[data-scene]").forEach(b=>b.onclick=()=>{state.scene=+b.dataset.scene;persist();render()});
+ $("voteMetric").textContent=String(state.votes.filter(v=>v!==null).length).padStart(2,"0")+"/07";
+ $("voteChoices").innerHTML=options.map((o,i)=>`<button class="vote-option ${state.choice===i?"selected":""}" data-choice="${i}"><span class="n">${String.fromCharCode(65+i)}</span>${o}</button>`).join("");
+ document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{state.choice=+b.dataset.choice;render()});
+ const done=state.votes.filter(v=>v!==null).length;$("participant").value=String(Math.min(done,6));
+ $("results").classList.toggle("hidden",!state.results);
+ const counts=options.map((_,i)=>state.votes.filter(v=>v===i).length),total=state.votes.filter(v=>v!==null).length;
+ $("results").innerHTML="<h2 style='margin-top:14px'>Результаты · "+total+"/7</h2>"+options.map((o,i)=>`<div class="result-row"><div class="result-head"><span>${o}</span><b>${counts[i]}</b></div><div class="result-bar"><i style="width:${total?counts[i]/total*100:0}%"></i></div></div>`).join("");
+ $("agentGrid").innerHTML=roles.map((r,i)=>`<div class="agent ${i<state.agentStep?"done":""}">${String(i+1).padStart(2,"0")} · ${r}</div>`).join("");
+ $("agentProgress").style.width=(state.agentStep/12*100)+"%";
+ $("agentNotice").textContent=state.running?`Демонстрационная последовательность: ${state.agentStep}/12 ролей.`:state.agentStep===12?"Демонстрация завершена. Это не означает, что реальные AI-задачи были исполнены.":"Визуальная демонстрация рабочих ролей. Реальные вызовы моделей не выполняются.";
+ persist();
+}
+$("prev").onclick=()=>{state.scene=Math.max(0,state.scene-1);render()};
+$("next").onclick=()=>{state.scene=Math.min(5,state.scene+1);render()};
+$("reset").onclick=()=>{state.scene=0;render();toast("Возврат к началу презентации")};
+$("participant").onchange=e=>{const idx=+e.target.value;state.choice=state.votes[idx]===null?state.choice:state.votes[idx];render();$("participant").value=String(idx)};
+$("castVote").onclick=()=>{const idx=+$("participant").value;state.votes[idx]=state.choice;state.results=false;persist();render();toast("Голос участника "+(idx+1)+" сохранён на этом телефоне")};
+$("showResults").onclick=()=>{state.results=true;state.scene=2;render();toast("Итоги показаны")};
+$("startAgents").onclick=()=>{clearInterval(agentTimer);state.agentStep=0;state.running=true;render();agentTimer=setInterval(()=>{state.agentStep=Math.min(12,state.agentStep+1);if(state.agentStep===12){clearInterval(agentTimer);state.running=false}render()},650);toast("Запущена визуальная демонстрация AI Factory")};
+$("pauseAgents").onclick=()=>{clearInterval(agentTimer);state.running=false;render();toast("Демонстрация приостановлена")};
+$("fullscreen").onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{toast("Полноэкранный режим недоступен в этом браузере")}};
+$("landscape").onclick=()=>toast("Поверни телефон горизонтально для более широкого экрана");
+render();
+})();
+</script>
+</body></html>
